@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Add Treatment - {{ student.first_name }} {{ student.last_name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4>
+                <i class="bi bi-heart-pulse"></i> 
+                Add Treatment for {{ student.first_name }} {{ student.last_name }}
+                <small class="d-block">{{ student.form_class }} | ID: {{ student.student_id }}</small>
+            </h4>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('add_treatment', student_id=student.id) }}">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="reason" class="form-label">Reason for Visit *</label>
+                        <input type="text" class="form-control" id="reason" name="reason" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="visit_date" class="form-label">Date/Time</label>
+                        <input type="datetime-local" class="form-control" id="visit_date" name="visit_date" 
+       value="{{ current_datetime }}">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="symptoms" class="form-label">Symptoms *</label>
+                    <textarea class="form-control" id="symptoms" name="symptoms" rows="3" required></textarea>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="diagnosis" class="form-label">Diagnosis</label>
+                        <input type="text" class="form-control" id="diagnosis" name="diagnosis">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="treatment_given" class="form-label">Treatment Given</label>
+                        <input type="text" class="form-control" id="treatment_given" name="treatment_given">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="medication" class="form-label">Medication</label>
+                        <input type="text" class="form-control" id="medication" name="medication">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="dosage" class="form-label">Dosage</label>
+                        <input type="text" class="form-control" id="dosage" name="dosage">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="notes" class="form-label">Additional Notes</label>
+                    <textarea class="form-control" id="notes" name="notes" rows="2"></textarea>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <a href="{{ url_for('student_database') }}" class="btn btn-secondary me-md-2">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-gold">
+                        <i class="bi bi-save"></i> Save Treatment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

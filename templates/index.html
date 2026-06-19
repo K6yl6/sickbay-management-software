@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <!-- Logo removed as it is no longer referenced -->
+    <title>University Sick Bay Portal</title>
+    <style>
+        :root {
+            --dark-bg: #121212;      /* Deep background like your logo */
+            --gold-accent: #D4AF37;  /* Classic academic gold */
+            --light-text: #F5F5F5;   /* Pure white like "LUX" */
+            --red-emergency: #C41E3A;/* For urgent elements */
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            background-image: 
+                linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)),
+                url('path/to/your/subtle-parchment-texture.png');
+        }
+        
+        .logo-style {
+            font-family: 'Palatino', serif;
+            color: var(--gold-accent);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            border-bottom: 1px solid var(--gold-accent);
+            letter-spacing: 2px;
+        }
+        
+        .btn-gold {
+            background: transparent;
+            color: var(--gold-accent);
+            border: 1px solid var(--gold-accent);
+            transition: all 0.3s;
+        }
+        
+        .btn-gold:hover {
+            background: var(--gold-accent);
+            color: var(--dark-bg);
+        }
+        
+        .emergency {
+            color: var(--red-emergency);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container py-5">
+        <!-- Header with Logo Inspiration -->
+        <div class="text-center mb-5">
+            <h1 class="logo-style display-4 mb-0">DEUS</h1>
+            <h1 class="logo-style display-4 mb-0">LUX</h1>
+            <h1 class="logo-style display-4">SCIENTIAE</h1>
+            <p class="mt-3">University Health Portal</p>
+        </div>
+        
+        <!-- Login Card -->
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card bg-transparent border-light">
+                    <div class="card-body">
+                        <h5 class="card-title text-center mb-4">Sick Bay Access</h5>
+                        <form action="/login" method="POST">
+                            <div class="mb-3">
+                                <input type="text" class="form-control bg-transparent text-light border-light" 
+                                       name="username" placeholder="Username" required>
+                            </div>
+                            <div class="mb-4">
+                                <input type="password" class="form-control bg-transparent text-light border-light" 
+                                       name="password" placeholder="Password" required>
+                            </div>
+                            <button type="submit" class="btn btn-gold w-100">ENTER</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Emergency Footer -->
+        <div class="text-center mt-5 pt-3 border-top border-gold">
+            <p class="mb-1">For emergencies:</p>
+            <p class="emergency fw-bold">CALL (555) 112-3581</p>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

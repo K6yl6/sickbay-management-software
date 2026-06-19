@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Student Record - {{ student.first_name }} {{ student.last_name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4>
+                    <i class="bi bi-person"></i> 
+                    {{ student.first_name }} {{ student.last_name }}
+                </h4>
+                <div>
+                    <span class="badge bg-light text-primary me-2">
+                        ID: {{ student.student_id }}
+                    </span>
+                    <span class="badge bg-light text-primary">
+                        Class: {{ student.form_class }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body">
+            <!-- Medical Information -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0"><i class="bi bi-heart-pulse"></i> Medical Conditions</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if student.medical_conditions %}
+                                <p>{{ student.medical_conditions }}</p>
+                            {% else %}
+                                <p class="text-muted">No medical conditions recorded</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Allergies</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if student.allergies %}
+                                <p>{{ student.allergies }}</p>
+                            {% else %}
+                                <p class="text-muted">No allergies recorded</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Treatment History -->
+            <div class="card mb-4">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-file-medical"></i> Treatment History</h5>
+                    <a href="{{ url_for('add_treatment', student_id=student.id) }}" 
+                       class="btn btn-sm btn-gold">
+                        <i class="bi bi-plus"></i> Add Treatment
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if treatments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Reason</th>
+                                    <th>Diagnosis</th>
+                                    <th>Treatment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for treatment in treatments %}
+                                <tr>
+                                    <td>{{ treatment.visit_date.strftime('%d %b %Y') }}</td>
+                                    <td>{{ treatment.reason }}</td>
+                                    <td>{{ treatment.diagnosis or '-' }}</td>
+                                    <td>{{ treatment.treatment_given or '-' }}</td>
+                                    <td>
+                                        <a href="{{ url_for('view_treatment', treatment_id=treatment.id) }}" 
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i> View
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-file-medical display-6"></i>
+                        <p class="mt-2">No treatment records found</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Diary Entries -->
+            <div class="card mb-4">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-journal-text"></i> Recent Diary Entries</h5>
+                    <a href="{{ url_for('student_diary', student_id=student.id) }}" 
+                       class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-journal"></i> View All
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if diary_entries %}
+                        <div class="list-group">
+                            {% for entry in diary_entries %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <h6>{{ entry.entry_date.strftime('%d %b %Y %H:%M') }}</h6>
+                                    <span class="badge bg-{{ 'warning' if entry.is_private else 'info' }}">
+                                        {{ 'Private' if entry.is_private else 'Public' }}
+                                    </span>
+                                </div>
+                                <p class="mb-1">{{ entry.content[:100] }}{% if entry.content|length > 100 %}...{% endif %}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center text-muted py-4">
+                            <i class="bi bi-journal display-6"></i>
+                            <p class="mt-2">No diary entries found</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2 d-md-flex justify-content-between">
+                <div>
+                    <a href="{{ url_for('student_database') }}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Back to Students
+                    </a>
+                </div>
+                <div>
+                    <a href="{{ url_for('add_treatment', student_id=student.id) }}" 
+                       class="btn btn-gold">
+                        <i class="bi bi-plus-circle"></i> New Treatment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

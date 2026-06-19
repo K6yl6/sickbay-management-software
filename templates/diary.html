@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    Student Profile
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ student.first_name }} {{ student.last_name }}</h5>
+                    <p class="card-text">Form: {{ student.form_class }}</p>
+                    <p class="card-text">Student ID: {{ student.student_id }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    New Diary Entry
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="form-group">
+                            <textarea class="form-control" name="content" rows="5" 
+                                      placeholder="What's troubling you today?" required></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="is_private" id="is_private" checked>
+                            <label class="form-check-label" for="is_private">
+                                Keep this entry private
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Entry</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    Previous Entries
+                </div>
+                <div class="card-body">
+                    {% if entries %}
+                        <div class="list-group">
+                            {% for entry in entries %}
+                            <div class="list-group-item list-group-item-action flex-column align-items-start mb-2">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <small class="text-muted">{{ entry.entry_date.strftime('%d %b %Y, %I:%M %p') }}</small>
+                                    {% if entry.is_private %}
+                                        <span class="badge badge-warning">Private</span>
+                                    {% endif %}
+                                </div>
+                                <p class="mb-1 mt-2">{{ entry.content }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No diary entries yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

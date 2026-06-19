@@ -1,0 +1,75 @@
+:root {
+    /* Neutral color palette */
+    --primary-blue: #343a40;
+    --secondary-blue: #6c757d;
+    --accent-gold: #adb5bd;
+    --flame-red: #dc3545;
+    --light-bg: #f8f9fa;
+}
+
+body {
+    background-color: var(--light-bg);
+    font-family: 'Segoe UI', sans-serif;
+    color: #222;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--primary-blue);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand,
+.nav-link {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent-gold) !important;
+}
+
+/* Buttons */
+.btn-gold {
+    background-color: var(--accent-gold);
+    color: var(--primary-blue);
+    border: none;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 6px 16px;
+}
+
+.btn-gold:hover {
+    background-color: #9ea7ad;
+    color: var(--primary-blue);
+}
+
+/* Card */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    background-color: #fff;
+}
+
+.card-header {
+    background-color: var(--secondary-blue);
+    color: white;
+    font-weight: bold;
+    border-radius: 10px 10px 0 0;
+}
+
+/* Table */
+.table-hover tbody tr:hover {
+    background-color: rgba(52, 58, 64, 0.04);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--primary-blue);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.06);
+}

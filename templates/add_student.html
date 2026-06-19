@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Student{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4>Add New Student</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('add_student') }}" enctype="multipart/form-data">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="student_id" class="form-label">Student ID *</label>
+                        <input type="text" class="form-control" id="student_id" name="student_id" 
+                               value="{{ request.form.get('student_id', '') }}" required>
+                        <small class="text-muted">Must be unique</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="form_class" class="form-label">Form Class *</label>
+                        <input type="text" class="form-control" id="form_class" name="form_class"
+                               value="{{ request.form.get('form_class', '') }}" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="first_name" class="form-label">First Name *</label>
+                        <input type="text" class="form-control" id="first_name" name="first_name"
+                               value="{{ request.form.get('first_name', '') }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="last_name" class="form-label">Last Name *</label>
+                        <input type="text" class="form-control" id="last_name" name="last_name"
+                               value="{{ request.form.get('last_name', '') }}" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="house" class="form-label">House *</label>
+                        <select class="form-select" id="house" name="house" required>
+                            <option value="">Select House</option>
+                            <option value="St. Thomas" {% if request.form.get('house') == 'St. Thomas' %}selected{% endif %}>St. Thomas</option>
+                            <option value="St. John" {% if request.form.get('house') == 'St. John' %}selected{% endif %}>St. John</option>
+                            <option value="St. Matthew" {% if request.form.get('house') == 'St. Matthew' %}selected{% endif %}>St. Matthew</option>
+                            <option value="St. Mark" {% if request.form.get('house') == 'St. Mark' %}selected{% endif %}>St. Mark</option>
+                            <option value="St. Luke" {% if request.form.get('house') == 'St. Luke' %}selected{% endif %}>St. Luke</option>
+                            <option value="St. Paul" {% if request.form.get('house') == 'St. Paul' %}selected{% endif %}>St. Paul</option>
+                            <option value="St. Peter" {% if request.form.get('house') == 'St. Peter' %}selected{% endif %}>St. Peter</option>
+                            <option value="St. Peter Annex" {% if request.form.get('house') == 'St. Peter Annex' %}selected{% endif %}>St. Peter Annex</option>
+                            <option value="St. James" {% if request.form.get('house') == 'St. James' %}selected{% endif %}>St. James</option>
+                            <option value="St. Andrew" {% if request.form.get('house') == 'St. Andrew' %}selected{% endif %}>St. Andrew</option>
+                            <option value="St. Philip" {% if request.form.get('house') == 'St. Philip' %}selected{% endif %}>St. Philip</option>
+                            <option value="St. Joseph" {% if request.form.get('house') == 'St. Joseph' %}selected{% endif %}>St. Joseph</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <!-- Image preview container -->
+                                <div id="imagePreviewContainer" style="width: 80px; height: 80px; display: none;">
+                                    <img id="imagePreview" src="#" alt="Student photo preview" 
+                                         style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid #ddd;">
+                                </div>
+                                <!-- Placeholder when no image is selected -->
+                                <div id="imagePlaceholder" style="width: 80px; height: 80px; border-radius: 50%; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center; border: 2px solid #ddd;">
+                                    <i class="fas fa-user" style="font-size: 30px; color: #999;"></i>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <label for="picture" class="form-label">Student Photo</label>
+                                <input type="file" class="form-control" id="picture" name="picture" accept="image/*" onchange="previewImage(this)">
+                                <small class="text-muted">Optional - JPG or PNG format</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="medical_conditions" class="form-label">Medical Conditions</label>
+                    <textarea class="form-control" id="medical_conditions" name="medical_conditions" rows="2">{{ request.form.get('medical_conditions', '') }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="allergies" class="form-label">Allergies</label>
+                    <textarea class="form-control" id="allergies" name="allergies" rows="2">{{ request.form.get('allergies', '') }}</textarea>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+                    <a href="{{ url_for('student_database') }}" class="btn btn-secondary me-md-2">Cancel</a>
+                    <button type="submit" class="btn btn-gold">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function previewImage(input) {
+    const previewContainer = document.getElementById('imagePreviewContainer');
+    const preview = document.getElementById('imagePreview');
+    const placeholder = document.getElementById('imagePlaceholder');
+    const file = input.files[0];
+    
+    if (file) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            previewContainer.style.display = 'block';
+            placeholder.style.display = 'none';
+        }
+        
+        reader.readAsDataURL(file);
+    } else {
+        previewContainer.style.display = 'none';
+        placeholder.style.display = 'flex';
+    }
+}
+</script>
+
+<style>
+    /* Add some smooth transition for the image preview */
+    #imagePreview {
+        transition: all 0.3s ease;
+    }
+    #imagePlaceholder {
+        transition: all 0.3s ease;
+    }
+</style>
+{% endblock %}
